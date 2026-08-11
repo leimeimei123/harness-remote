@@ -17,6 +17,30 @@ const COMMON_CAPABILITIES = {
 }
 
 export const HARNESS_PROFILES = {
+  hermes: {
+    id: "hermes",
+    label: "Hermes",
+    command: "hermes",
+    args: ["acp"],
+    permissionMode: "allow",
+    capabilities: {
+      sessions: true,
+      prompt: true,
+      abort: true,
+      streaming: true,
+      agents: false,
+      diff: false,
+      filesystemBrowser: false,
+      questions: false,
+      permissions: false,
+      models: false,
+      todos: false,
+      commands: false,
+      actions: false,
+      sessionRename: false,
+      sessionDelete: false
+    }
+  },
   omp: {
     id: "omp",
     label: "Oh My Pi",

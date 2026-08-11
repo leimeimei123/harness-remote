@@ -4493,6 +4493,7 @@ function App() {
             >
               <option value="opencode">OpenCode</option>
               <option value="omp">Oh My Pi (bridge)</option>
+              <option value="hermes">Hermes (bridge)</option>
               <option value="pi">PI (ACP bridge)</option>
               <option value="claude">Claude Code (ACP bridge)</option>
               <option value="codex">Codex CLI (ACP bridge)</option>
@@ -5340,6 +5341,11 @@ function App() {
                     <h4>OMP bridge (macOS / Linux)</h4>
                     <pre>npx --yes ./bridge --backend omp --host 0.0.0.0 --port 4097 --username omp --password your-password --root "$PWD"</pre>
                   </>
+                ) : config.backend === "hermes" ? (
+                  <>
+                    <h4>Hermes bridge (macOS / Linux)</h4>
+                    <pre>node src/cli.js --backend hermes --host 0.0.0.0 --port 4111 --username hermes --password your-password</pre>
+                  </>
                 ) : config.backend === "pi" ? (
                   <>
                     <h4>PI bridge (macOS / Linux)</h4>
@@ -5366,7 +5372,7 @@ function App() {
               </div>
               <p>
                 <a
-                  href={`https://github.com/giuliastro/harness-remote#${config.backend === "opencode" ? "opencode-server-setup" : config.backend === "pi" ? "pi-bridge-setup" : config.backend === "claude" ? "claude-code-bridge-setup" : config.backend === "codex" ? "codex-bridge-setup" : "oh-my-pi-bridge-setup"}`}
+                  href={`https://github.com/giuliastro/harness-remote#${config.backend === "opencode" ? "opencode-server-setup" : config.backend === "hermes" ? "hermes-bridge-setup" : config.backend === "pi" ? "pi-bridge-setup" : config.backend === "claude" ? "claude-code-bridge-setup" : config.backend === "codex" ? "codex-bridge-setup" : "oh-my-pi-bridge-setup"}`}
                   target="_blank"
                   rel="noreferrer"
                 >

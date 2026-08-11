@@ -39,6 +39,25 @@ export const DEFAULT_HARNESS_CAPABILITIES: Record<BackendKind, HarnessCapabiliti
     // Replaced by the live handshake as soon as /v1/capabilities answers.
     attachments: false
   },
+  hermes: {
+    sessions: true,
+    prompt: true,
+    abort: true,
+    streaming: true,
+    models: false,
+    agents: false,
+    todos: true,
+    diff: false,
+    filesystemBrowser: true,
+    questions: false,
+    permissions: false,
+    commands: true,
+    actions: true,
+    sessionRename: true,
+    sessionDelete: true,
+    // Replaced by the live handshake as soon as /v1/capabilities answers.
+    attachments: false
+  },
   pi: {
     sessions: true,
     prompt: true,

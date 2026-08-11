@@ -2,10 +2,11 @@ import type { BackendKind } from "./types"
 
 /** Declaration order everywhere a harness has to be listed, so the Settings picker, the connect
  *  wizard and the docs links can never drift out of sync with each other. */
-export const BACKEND_KINDS: BackendKind[] = ["opencode", "omp", "pi", "claude", "codex"]
+export const BACKEND_KINDS: BackendKind[] = ["opencode", "omp", "hermes", "pi", "claude", "codex"]
 
 export function backendDisplayName(backend: BackendKind): string {
   if (backend === "omp") return "Oh My Pi"
+  if (backend === "hermes") return "Hermes"
   if (backend === "pi") return "PI"
   if (backend === "claude") return "Claude Code"
   if (backend === "codex") return "Codex CLI"
@@ -15,11 +16,11 @@ export function backendDisplayName(backend: BackendKind): string {
 /** Whether the harness is reached through the bundled bridge rather than by talking to a server it
  *  runs itself — which is what decides the command the user has to run on the host machine. */
 export function isBridgeBackend(backend: BackendKind): boolean {
-  return backend === "omp" || backend === "pi" || backend === "claude" || backend === "codex"
+  return backend === "omp" || backend === "hermes" || backend === "pi" || backend === "claude" || backend === "codex"
 }
 
 export function backendDefaultPort(backend: BackendKind): number {
-  return backend === "opencode" ? 4096 : 4097
+  return backend === "opencode" ? 4096 : backend === "hermes" ? 4111 : 4097
 }
 
 export function backendDefaultUsername(backend: BackendKind): string {
@@ -27,6 +28,7 @@ export function backendDefaultUsername(backend: BackendKind): string {
 }
 
 export function backendDocsAnchor(backend: BackendKind): string {
+  if (backend === "hermes") return "hermes-bridge-setup"
   if (backend === "pi") return "pi-bridge-setup"
   if (backend === "claude") return "claude-code-bridge-setup"
   if (backend === "codex") return "codex-bridge-setup"
@@ -53,6 +55,13 @@ export function backendSetupCommand(
       `OPENCODE_SERVER_USERNAME=${username} \\`,
       `OPENCODE_SERVER_PASSWORD=${password} \\`,
       `npx -y opencode-ai serve --hostname 0.0.0.0 --port ${port}`
+    ].join("\n")
+  }
+  if (backend === "hermes") {
+    return [
+      `node src/cli.js --backend hermes \\`,
+      `  --host 0.0.0.0 --port ${port} \\`,
+      `  --username ${username} --password ${password}`
     ].join("\n")
   }
   return [

@@ -8,6 +8,7 @@ export const ACTIVE_BACKEND_STORAGE_KEY = "opencode.remote.backend"
 export const BACKEND_STORAGE_KEYS = {
   opencode: "opencode.remote.server.opencode",
   omp: "opencode.remote.server.omp",
+  hermes: "opencode.remote.server.hermes",
   pi: "opencode.remote.server.pi",
   claude: "opencode.remote.server.claude",
   codex: "opencode.remote.server.codex"
@@ -22,20 +23,20 @@ export type SavedServerProfile = {
   config: ServerConfig
 }
 
-const BACKENDS: BackendKind[] = ["opencode", "omp", "pi", "claude", "codex"]
+const BACKENDS: BackendKind[] = ["opencode", "omp", "hermes", "pi", "claude", "codex"]
 
 function defaultConfig(backend: BackendKind): ServerConfig {
   return {
     backend,
     host: "",
-    port: backend === "opencode" ? 4096 : 4097,
+    port: backend === "opencode" ? 4096 : backend === "hermes" ? 4111 : 4097,
     username: backend === "opencode" ? "opencode" : backend,
     password: ""
   }
 }
 
 function isBackend(value: unknown): value is BackendKind {
-  return value === "opencode" || value === "omp" || value === "pi" || value === "claude" || value === "codex"
+  return value === "opencode" || value === "omp" || value === "hermes" || value === "pi" || value === "claude" || value === "codex"
 }
 
 function parseConfig(value: unknown, fallbackBackend: BackendKind): ServerConfig | null {
@@ -51,7 +52,7 @@ function profileID(): string {
 }
 
 function profileName(backend: BackendKind, position: number): string {
-  const label = backend === "omp" ? "Oh My Pi" : backend === "pi" ? "PI" : backend === "claude" ? "Claude Code" : backend === "codex" ? "Codex CLI" : "OpenCode"
+  const label = backend === "omp" ? "Oh My Pi" : backend === "hermes" ? "Hermes" : backend === "pi" ? "PI" : backend === "claude" ? "Claude Code" : backend === "codex" ? "Codex CLI" : "OpenCode"
   return position === 0 ? `${label} server` : `${label} server ${position + 1}`
 }
 

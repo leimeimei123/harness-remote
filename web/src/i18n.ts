@@ -213,6 +213,7 @@ type TranslationKey =
   | 'connect.step.credentials'
   | 'connect.harness.opencode'
   | 'connect.harness.omp'
+  | 'connect.harness.hermes'
   | 'connect.harness.pi'
   | 'connect.harness.claude'
   | 'connect.harness.codex'
@@ -575,6 +576,7 @@ const translations: Record<LanguageCode, Partial<Record<TranslationKey, string>>
     'connect.step.credentials': 'Credentials',
     'connect.harness.opencode': 'Connect directly to an OpenCode server.',
     'connect.harness.omp': 'Connect through the bundled Oh My Pi bridge.',
+    'connect.harness.hermes': 'Connect to Hermes through the ACP bridge.',
     'connect.harness.pi': 'Connect to PI through the ACP bridge.',
     'connect.harness.claude': 'Connect to Claude Code through the ACP bridge.',
     'connect.harness.codex': 'Connect to Codex CLI through the ACP bridge.',
@@ -870,6 +872,7 @@ const translations: Record<LanguageCode, Partial<Record<TranslationKey, string>>
     'connect.step.credentials': 'Credenziali',
     'connect.harness.opencode': 'Connessione diretta a un server OpenCode.',
     'connect.harness.omp': 'Connessione tramite il bridge incluso per Oh My Pi.',
+    'connect.harness.hermes': 'Connessione a Hermes tramite bridge ACP.',
     'connect.harness.pi': 'Connessione a PI tramite bridge ACP.',
     'connect.harness.claude': 'Connessione a Claude Code tramite bridge ACP.',
     'connect.harness.codex': 'Connessione a Codex CLI tramite bridge ACP.',
@@ -1132,7 +1135,8 @@ const translations: Record<LanguageCode, Partial<Record<TranslationKey, string>>
     'permission.requested': '請求權限：{permission}',
     'permission.allowOnce': '允許一次',
     'permission.allowAlways': '永遠允許',
-    'permission.deny': '拒絕'
+    'permission.deny': '拒絕',
+    'connect.harness.hermes': '透過 ACP 橋接器連接到 Hermes。'
   },
   'zh-CN': {
     'app.title': 'Harness Remote',

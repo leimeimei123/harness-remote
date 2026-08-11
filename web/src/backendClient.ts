@@ -14,6 +14,10 @@ export const BACKEND_CLIENTS: Record<BackendKind, BackendClient> = {
     modelSelectionRequiresSession: true,
     messageRefreshSupported: true
   },
+  hermes: {
+    modelSelectionRequiresSession: true,
+    messageRefreshSupported: true
+  },
   pi: {
     modelSelectionRequiresSession: true,
     messageRefreshSupported: true
