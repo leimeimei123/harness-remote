@@ -10,3 +10,11 @@ web/dist-electron/
 web/release/
 web/release-*/
 .smoke-state/
+
+# P7 signing secrets — never track
+keystore/*.jks
+keystore/*.keystore
+keystore/_keystore_params.json
+*.jks
+*.keystore
+release-signing.properties
