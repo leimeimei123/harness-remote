@@ -51,9 +51,17 @@ if (config) {
   const shutdown = () => {
     if (shuttingDown) return
     shuttingDown = true
+    const hadChild = acp.processID !== undefined
     acp.close()
-    server.close(() => process.exit(0))
-    setTimeout(() => process.exit(1), 5_000).unref()
+    if (hadChild) {
+      acp.once("exit", () => server.close(() => process.exit(0)))
+    } else {
+      server.close(() => process.exit(0))
+    }
+    setTimeout(() => {
+      process.stderr.write("forced exit after timeout (server.close did not fire)\n")
+      process.exit(0)
+    }, 5_000).unref()
   }
   process.on("SIGINT", shutdown)
   process.on("SIGTERM", shutdown)
